@@ -7,3 +7,8 @@ __pycache__/
 .venv/
 
 build-log.txt
+
+# Hugging Face model cache
+backend/CACHEDIR.TAG
+backend/blobs/
+backend/models--*/
