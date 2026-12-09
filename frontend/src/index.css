@@ -1,0 +1,29 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-paper text-ink font-sans antialiased; }
+  html.dark { @apply bg-night text-[#e3ebe8]; color-scheme: dark; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-tide; }
+  html.dark :focus-visible { @apply outline-tide-glow; }
+}
+
+@layer components {
+  .panel { @apply rounded-xl border border-paper-line bg-paper-card dark:border-night-line dark:bg-night-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-tide text-white hover:bg-tide-strong dark:bg-tide-glow dark:text-night dark:hover:bg-[#5fd6c5]; }
+  .btn-ghost { @apply btn border border-paper-line text-ink hover:bg-paper dark:border-night-line dark:text-[#e3ebe8] dark:hover:bg-night; }
+  .btn-danger { @apply btn bg-ember text-white hover:bg-[#b93a21]; }
+  .field { @apply w-full rounded-lg border border-paper-line bg-white px-3 py-2 text-sm dark:border-night-line dark:bg-night; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
