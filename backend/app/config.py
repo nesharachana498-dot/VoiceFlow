@@ -25,7 +25,7 @@ class Settings(BaseSettings):
         return value
 
     # faster-whisper
-    whisper_model_size: str = "small"
+    whisper_model_size: str = "base"
     whisper_device: str = "cpu"
     whisper_compute_type: str = "int8"
     whisper_model_dir: str | None = None
@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # streaming
     stream_step_seconds: float = 1.0
     stream_max_window_seconds: float = 15.0
-    max_sessions: int = 4
+    max_sessions: int = 2
     max_session_seconds: int = 1800
     max_frame_bytes: int = 64_000
 
@@ -47,3 +47,4 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
