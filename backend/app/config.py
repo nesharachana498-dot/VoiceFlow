@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,6 +10,19 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg2://voiceflow:voiceflow@localhost:5432/voiceflow"
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
     log_level: str = "INFO"
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        if value.startswith("postgres://"):
+            return value.replace(
+                "postgres://", "postgresql+psycopg2://", 1
+            )
+        if value.startswith("postgresql://"):
+            return value.replace(
+                "postgresql://", "postgresql+psycopg2://", 1
+            )
+        return value
 
     # faster-whisper
     whisper_model_size: str = "small"
